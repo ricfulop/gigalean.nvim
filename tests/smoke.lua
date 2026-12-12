@@ -1,0 +1,12 @@
+local g=require('gigalean')
+assert(not pcall(g.setup,{server='http://example.com'}))
+assert(vim.fn.exists(':GigaLeanSearch')==2)
+require('telescope').load_extension('gigalean')
+local items,err
+g.query('paper','2501.03234',function(rows,e) items,err=rows,e end)
+assert(vim.wait(32000,function() return items~=nil or err~=nil end))
+assert(items and items[1].paper_id=='arXiv:2501.03234',err)
+g.results(items)
+assert(vim.wait(3000,function() return vim.bo.filetype=='TelescopePrompt' end))
+require('telescope.actions').close(vim.api.nvim_get_current_buf())
+print('GigaLean Telescope passed')
