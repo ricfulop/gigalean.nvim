@@ -1,7 +1,11 @@
 local g=require('gigalean')
 assert(not pcall(g.setup,{server='http://example.com'}))
+assert(g.sorry_free==true)
+assert(g.t0_only==false)
+assert(g.prefer_cslib=='auto')
 assert(vim.fn.exists(':GigaLeanSearch')==2)
 assert(vim.fn.exists(':GigaLeanTranslate')==2)
+assert(vim.fn.exists(':GigaLeanSpecAudit')==2)
 require('telescope').load_extension('gigalean')
 local items,err
 g.query('paper','2501.03234',function(rows,e) items,err=rows,e end)
